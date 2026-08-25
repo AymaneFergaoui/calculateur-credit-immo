@@ -23,7 +23,15 @@ export function MortgageForm() {
   // --- Calculation ---
   const results = useMemo(() => {
     if (loanAmount <= 0 || durationMonths <= 0) {
-      return { monthlyPayment: 0, totalInterest: 0, totalCost: 0, monthlyInsurance: 0 }
+      return { 
+        principalPayment: 0, 
+        monthlyInsurance: 0, 
+        totalMonthlyPayment: 0, 
+        totalInterest: 0, 
+        totalInsurance: 0, 
+        totalCost: 0, 
+        schedule: [] 
+      }
     }
 
     let monthlyPayment = 0
