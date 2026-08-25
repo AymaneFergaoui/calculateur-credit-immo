@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model BankRate {
+  id          String   @id @default(uuid())
+  bankName    String
+  rateFixed15 Float?
+  rateFixed20 Float?
+  rateFixed25 Float?
+  updatedAt   DateTime @updatedAt
+}
+
+model Article {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  content     String   @db.Text
+  category    String?
+  publishedAt DateTime @default(now())
+}
+
+model CalculatorConfig {
+  id              String   @id @default(uuid())
+  name            String   @unique
+  defaultRate     Float
+  defaultDuration Int
+  formulaParams   Json?
+}
